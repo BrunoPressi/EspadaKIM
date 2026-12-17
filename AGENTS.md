@@ -35,9 +35,10 @@ Nunca use sintaxe legada da Godot 3. Siga obrigatoriamente os padrões da Godot 
 ---
 
 ## 3. Fluxo de Trabalho (Vibe Coding Seguro)
-- **Não edite arquivos `.tscn` ou `.tres` manualmente** a menos que eu peça explicitamente. Alterar arquivos de cena por texto frequentemente quebra UIDs e sub-recursos. Em vez disso, escreva o script `.gd` e liste claramente quais nós e sinais eu devo configurar na árvore de cenas da Godot.
+- **Arquivos `.tscn` e `.tres` (perguntar antes):** Sempre que uma funcionalidade exigir criar ou alterar arquivos `.tscn` (ou `.tres`), **pergunte antes** se eu prefiro montar/editar a cena manualmente no editor da Godot (com a lista de nós, propriedades e sinais) ou se você deve gerar/implementar os arquivos `.tscn` automaticamente. Só modifique `.tscn`/`.tres` diretamente após minha confirmação.
 - **Escopo fechado:** Altere apenas os arquivos necessários para a tarefa atual. Não refatore nem reescreva mecânicas que já estão funcionando sem permissão.
 - **Composição sobre herança:** Prefira componentes pequenos e reutilizáveis (ex: `HealthComponent`, `HitboxComponent`) em vez de scripts gigantes de 500 linhas.
+- **Documentação de contexto (`docs/features.md`):** Consulte `docs/features.md` no início de novas sessões para entender o estado atual do projeto e atualize-o sempre que uma nova funcionalidade for criada ou alterada.
 - **Explicação pós-alteração:** Ao terminar uma mudança, informe brevemente:
   1. Quais arquivos foram criados ou alterados.
   2. Se preciso adicionar algum nó, Input Action (em *Project Settings > Input Map*) ou conectar algum sinal no editor da Godot.

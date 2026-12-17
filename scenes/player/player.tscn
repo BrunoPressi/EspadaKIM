@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://b1rdt2y7amruj"]
 
 [ext_resource type="Script" uid="uid://d3hgf1elvpv06" path="res://scripts/player/player_controller.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://t7eryagg8dus" path="res://scripts/player/sword_attack_component.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://dh8daqhx8fpgm" path="res://scripts/components/hitbox_component.gd" id="3_lvxji"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p47bc"]
+size = Vector2(44, 48)
 
 [node name="Player" type="CharacterBody2D" unique_id=1060888070 node_paths=PackedStringArray("visual_node", "collision_shape")]
 script = ExtResource("1_8afob")
@@ -28,3 +33,25 @@ offset_top = -12.0
 offset_right = 26.0
 offset_bottom = -4.0
 color = Color(0.9956155, 1, 0.31703198, 1)
+
+[node name="SwordAttack" type="Node2D" parent="Visual" unique_id=554365543 node_paths=PackedStringArray("hitbox", "slash_visual")]
+script = ExtResource("2_gmlin")
+hitbox = NodePath("Hitbox")
+slash_visual = NodePath("SlashVisual")
+
+[node name="Hitbox" type="Area2D" parent="Visual/SwordAttack" unique_id=1673705170 node_paths=PackedStringArray("collision_shape")]
+script = ExtResource("3_lvxji")
+collision_shape = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://dh8daqhx8fpgm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/SwordAttack/Hitbox" unique_id=1920387819]
+position = Vector2(34, 0)
+shape = SubResource("RectangleShape2D_p47bc")
+
+[node name="SlashVisual" type="Node2D" parent="Visual/SwordAttack" unique_id=671279593]
+position = Vector2(10, -4)
+
+[node name="Blade" type="ColorRect" parent="Visual/SwordAttack/SlashVisual" unique_id=1069696647]
+offset_top = -4.0
+offset_right = 44.0
+offset_bottom = 4.0
