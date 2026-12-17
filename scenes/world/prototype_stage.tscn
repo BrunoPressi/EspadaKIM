@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://v2o5n5muenje"]
+
+[ext_resource type="PackedScene" uid="uid://b1rdt2y7amruj" path="res://scenes/player/player.tscn" id="1_3bstl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmlin"]
+size = Vector2(1600, 64)
+
+[node name="PrototypeStage" type="Node2D" unique_id=2043242489]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1695438680]
+offset_left = -1200.0
+offset_top = -700.0
+offset_right = 1200.0
+offset_bottom = 700.0
+color = Color(0.11764706, 0.11764706, 0.18039216, 1)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1799689294]
+position = Vector2(0, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=379790486]
+shape = SubResource("RectangleShape2D_gmlin")
+
+[node name="Visual" type="ColorRect" parent="Ground" unique_id=1261061152]
+offset_left = -800.0
+offset_top = -32.0
+offset_right = 800.0
+offset_bottom = 32.0
+color = Color(0, 1, 0.06617451, 1)
+
+[node name="Player" parent="." unique_id=1060888070 instance=ExtResource("1_3bstl")]
+position = Vector2(0, 100)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1196436111]
+position = Vector2(0, 80)
