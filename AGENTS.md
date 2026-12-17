@@ -39,6 +39,11 @@ Nunca use sintaxe legada da Godot 3. Siga obrigatoriamente os padrões da Godot 
 - **Escopo fechado:** Altere apenas os arquivos necessários para a tarefa atual. Não refatore nem reescreva mecânicas que já estão funcionando sem permissão.
 - **Composição sobre herança:** Prefira componentes pequenos e reutilizáveis (ex: `HealthComponent`, `HitboxComponent`) em vez de scripts gigantes de 500 linhas.
 - **Documentação de contexto (`docs/features.md`):** Consulte `docs/features.md` no início de novas sessões para entender o estado atual do projeto e atualize-o sempre que uma nova funcionalidade for criada ou alterada.
+- **Pipeline de commit automático por mecânica:** Ao concluir a implementação de uma nova mecânica, execute automaticamente o pipeline local:
+  1. Atualize `docs/features.md` com a nova mecânica.
+  2. Valide o projeto na Godot em modo `--headless --quit` (via `tools/commit_feature.ps1` ou etapas equivalentes).
+  3. Faça um `git commit` local em `main` no padrão Conventional Commits em português (ex.: `feat: <descrição da mecânica>`), **sem executar `git push`**.
+  - Pode ser acionado com: `powershell -ExecutionPolicy Bypass -File tools/commit_feature.ps1 -Message "<descrição>"`.
 - **Explicação pós-alteração:** Ao terminar uma mudança, informe brevemente:
   1. Quais arquivos foram criados ou alterados.
   2. Se preciso adicionar algum nó, Input Action (em *Project Settings > Input Map*) ou conectar algum sinal no editor da Godot.

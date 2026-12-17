@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1rdt2y7amruj" path="res://scenes/player/player.tscn" id="1_3bstl"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="2_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/world/solid_obstacle.tscn" id="3_obstacle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmlin"]
 size = Vector2(1600, 64)
@@ -27,6 +28,43 @@ offset_top = -32.0
 offset_right = 800.0
 offset_bottom = 32.0
 color = Color(0, 1, 0.06617451, 1)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="LowWall" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(-90, 144)
+obstacle_size = Vector2(48, 48)
+obstacle_color = Color(0.42, 0.36, 0.32, 1)
+
+[node name="LowPassageCeiling" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(-280, 100)
+obstacle_size = Vector2(180, 48)
+obstacle_color = Color(0.32, 0.36, 0.44, 1)
+
+[node name="PlatformHighLeft" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(-430, 16)
+obstacle_size = Vector2(140, 24)
+obstacle_color = Color(0.28, 0.44, 0.38, 1)
+
+[node name="PlatformMidRight" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(330, 96)
+obstacle_size = Vector2(140, 24)
+obstacle_color = Color(0.28, 0.44, 0.38, 1)
+
+[node name="PlatformHighRight" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(170, 20)
+obstacle_size = Vector2(160, 24)
+obstacle_color = Color(0.28, 0.44, 0.38, 1)
+
+[node name="WallLeft" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(-520, 68)
+obstacle_size = Vector2(40, 200)
+obstacle_color = Color(0.25, 0.28, 0.34, 1)
+
+[node name="WallRight" parent="Obstacles" instance=ExtResource("3_obstacle")]
+position = Vector2(490, 68)
+obstacle_size = Vector2(40, 200)
+obstacle_color = Color(0.25, 0.28, 0.34, 1)
 
 [node name="Player" parent="." unique_id=1060888070 instance=ExtResource("1_3bstl")]
 position = Vector2(0, 100)

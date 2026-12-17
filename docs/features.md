@@ -36,6 +36,14 @@ Este documento mantém o histórico e o contexto técnico das funcionalidades do
   ├── Ground (StaticBody2D)
   │   ├── CollisionShape2D (RectangleShape2D 1600×64)
   │   └── Visual (ColorRect)
+  ├── Obstacles (Node2D — instâncias de scenes/world/solid_obstacle.tscn)
+  │   ├── LowWall
+  │   ├── LowPassageCeiling (vão de 44px para testar agachar)
+  │   ├── PlatformHighLeft
+  │   ├── PlatformMidRight
+  │   ├── PlatformHighRight
+  │   ├── WallLeft
+  │   └── WallRight
   ├── Player (instância de scenes/player/player.tscn)
   ├── TrainingDummy (instância de scenes/enemies/training_dummy.tscn)
   └── Camera2D (Camera2D)
@@ -129,6 +137,29 @@ Este documento mantém o histórico e o contexto técnico das funcionalidades do
   - *Física e Knockback:* `gravity_scale` (`1.0`), `knockback_friction` (`1200.0`), `knockback_lift` (`140.0`)
   - *Feedback Visual:* `hit_flash_color`, `hit_flash_duration` (`0.14`), `respawn_delay` (`1.0`)
   - *Referências:* `health_component` (`HealthComponent`), `visual_node` (`Node2D`), `health_label` (`Label`)
+
+---
+
+### 7. Obstáculos Sólidos do Cenário (`SolidObstacle`)
+- **Status:** Implementado
+- **Arquivos:** `scripts/world/solid_obstacle.gd`, `scenes/world/solid_obstacle.tscn`, `scenes/world/prototype_stage.tscn`
+- **Classe / Tipo:** `SolidObstacle` (`StaticBody2D`, com `@tool`)
+- **Resumo:** Bloco sólido reutilizável para plataformas, paredes e tetos baixos.
+  - Por usar `@tool`, alterar `obstacle_size` ou `obstacle_color` no Inspetor atualiza automaticamente o `RectangleShape2D` (instância independente por nó) e o `ColorRect` visual tanto no editor quanto em execução.
+  - Instanciado na `PrototypeStage` sob o nó `Obstacles` com:
+    - `LowWall` (bloco de 48×48 para pular por cima),
+    - `LowPassageCeiling` (teto com vão de `44px` sobre o chão — bloqueia em pé `64px`, permite passagem agachado `32px` e testa `_can_stand_up()`),
+    - `PlatformHighLeft`, `PlatformMidRight` e `PlatformHighRight` (plataformas elevadas calibradas para a altura máxima do pulo `~108px`),
+    - `WallLeft` e `WallRight` (paredes laterais sólidas).
+- **Árvore de nós (`solid_obstacle.tscn`):**
+  ```text
+  SolidObstacle (StaticBody2D) — solid_obstacle.gd
+  ├── CollisionShape2D (RectangleShape2D)
+  └── Visual (ColorRect)
+  ```
+- **Principais `@export`:**
+  - *Dimensões e Visual:* `obstacle_size` (`Vector2(128, 32)`), `obstacle_color`
+  - *Referências:* `collision_shape` (`CollisionShape2D`), `visual_rect` (`ColorRect`)
 
 ---
 
