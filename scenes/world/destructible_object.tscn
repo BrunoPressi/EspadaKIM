@@ -7,12 +7,24 @@
 resource_local_to_scene = true
 size = Vector2(40, 40)
 
-[node name="DestructibleObject" type="StaticBody2D" node_paths=PackedStringArray("health_component", "collision_shape", "visual_node", "visual_rect")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.12, 0.12, 0.14, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.22, 0.82, 0.32, 1)
+
+[node name="DestructibleObject" type="StaticBody2D" node_paths=PackedStringArray("health_component", "collision_shape", "visual_node", "visual_rect", "health_bar")]
 script = ExtResource("1_destructible")
 health_component = NodePath("HealthComponent")
 collision_shape = NodePath("CollisionShape2D")
 visual_node = NodePath("Visual")
 visual_rect = NodePath("Visual/Body")
+health_bar = NodePath("HealthBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_destructible")
@@ -30,3 +42,14 @@ offset_top = -20.0
 offset_right = 20.0
 offset_bottom = 20.0
 color = Color(0.62, 0.4, 0.2, 1)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -18.0
+offset_top = -36.0
+offset_right = 18.0
+offset_bottom = -30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+max_value = 30.0
+value = 30.0
+show_percentage = false

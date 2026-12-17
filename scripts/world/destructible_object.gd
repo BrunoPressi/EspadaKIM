@@ -23,11 +23,25 @@ signal broken(object_position: Vector2)
 @export_range(0.0, 20.0, 0.5) var shake_intensity: float = 5.0
 @export_range(0.1, 1.0, 0.02) var break_duration: float = 0.25
 
+@export_group("Barra de Vida")
+@export var health_bar_size: Vector2 = Vector2(36.0, 6.0):
+	set(value):
+		health_bar_size = Vector2(maxf(value.x, 8.0), maxf(value.y, 2.0))
+		_apply_object_properties()
+
+@export_range(2.0, 40.0, 1.0) var health_bar_offset_y: float = 10.0:
+	set(value):
+		health_bar_offset_y = value
+		_apply_object_properties()
+
+@export var show_health_bar_when_full: bool = true
+
 @export_group("Referências")
 @export var health_component: HealthComponent
 @export var collision_shape: CollisionShape2D
 @export var visual_node: Node2D
 @export var visual_rect: ColorRect
+@export var health_bar: ProgressBar
 
 var _is_broken: bool = false
 var _hit_tween: Tween
@@ -46,6 +60,7 @@ func _ready() -> void:
 	if health_component != null:
 		health_component.health_changed.connect(_on_health_changed)
 		health_component.died.connect(_on_died)
+		_update_health_bar(health_component.current_health, health_component.max_health)
 
 
 func take_damage(amount: int, knockback: Vector2) -> void:
@@ -75,6 +90,14 @@ func _apply_object_properties() -> void:
 		visual_rect.offset_bottom = half_size.y
 		visual_rect.color = object_color
 
+	if health_bar != null:
+		var bar_half_width: float = health_bar_size.x * 0.5
+		var top_y: float = -(object_size.y * 0.5) - health_bar_offset_y - health_bar_size.y
+		health_bar.offset_left = -bar_half_width
+		health_bar.offset_top = top_y
+		health_bar.offset_right = bar_half_width
+		health_bar.offset_bottom = top_y + health_bar_size.y
+
 
 func _play_hit_feedback(knockback: Vector2) -> void:
 	if visual_node == null:
@@ -103,11 +126,22 @@ func _play_hit_feedback(knockback: Vector2) -> void:
 
 
 func _on_health_changed(current_health: int, max_health: int) -> void:
+	_update_health_bar(current_health, max_health)
+
 	if visual_rect == null or max_health <= 0:
 		return
 
 	var damage_ratio: float = 1.0 - (float(current_health) / float(max_health))
 	visual_rect.color = object_color.lerp(damaged_color, clampf(damage_ratio, 0.0, 1.0))
+
+
+func _update_health_bar(current_health: int, max_health: int) -> void:
+	if health_bar == null:
+		return
+
+	health_bar.max_value = max_health
+	health_bar.value = current_health
+	health_bar.visible = current_health > 0 and (show_health_bar_when_full or current_health < max_health)
 
 
 func _on_died() -> void:
@@ -124,6 +158,9 @@ func _on_died() -> void:
 
 	if visual_node != null:
 		visual_node.visible = false
+
+	if health_bar != null:
+		health_bar.visible = false
 
 	broken.emit(global_position)
 	_spawn_debris_and_free()
