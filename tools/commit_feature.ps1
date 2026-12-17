@@ -82,9 +82,9 @@ try {
         }
 
         Write-Host "[Pipeline] Validando projeto na Godot (--headless --quit)..." -ForegroundColor Cyan
-        & $resolvedGodot --headless --path $ProjectRoot --quit
-        if ($LASTEXITCODE -ne 0) {
-            throw "[Pipeline] Validação na Godot falhou (exit code $LASTEXITCODE). Commit cancelado."
+        $godotProc = Start-Process -FilePath $resolvedGodot -ArgumentList @("--headless", "--path", "`"$ProjectRoot`"", "--quit") -NoNewWindow -Wait -PassThru
+        if ($godotProc.ExitCode -ne 0) {
+            throw "[Pipeline] Validação na Godot falhou (exit code $($godotProc.ExitCode)). Commit cancelado."
         }
         Write-Host "[Pipeline] Validação na Godot concluída sem erros." -ForegroundColor Green
     } else {
