@@ -44,6 +44,10 @@ Este documento mantém o histórico e o contexto técnico das funcionalidades do
   │   ├── PlatformHighRight
   │   ├── WallLeft
   │   └── WallRight
+  ├── Destructibles (Node2D — instâncias de scenes/world/destructible_object.tscn)
+  │   ├── CrateGround
+  │   ├── BarricadeRight
+  │   └── CratePlatform
   ├── Player (instância de scenes/player/player.tscn)
   ├── TrainingDummy (instância de scenes/enemies/training_dummy.tscn)
   └── Camera2D (Camera2D)
@@ -160,6 +164,32 @@ Este documento mantém o histórico e o contexto técnico das funcionalidades do
 - **Principais `@export`:**
   - *Dimensões e Visual:* `obstacle_size` (`Vector2(128, 32)`), `obstacle_color`
   - *Referências:* `collision_shape` (`CollisionShape2D`), `visual_rect` (`ColorRect`)
+
+---
+
+### 8. Objetos Destrutíveis (`DestructibleObject`)
+- **Status:** Implementado
+- **Arquivos:** `scripts/world/destructible_object.gd`, `scenes/world/destructible_object.tscn`, `scenes/world/prototype_stage.tscn`
+- **Classe / Tipo:** `DestructibleObject` (`StaticBody2D`, com `@tool`)
+- **Resumo:** Caixas e barricadas sólidas destrutíveis com a espada, compostas com `HealthComponent` (padrão `max_health = 30`, ou 3 golpes de espada de dano `10`).
+  - Por usar `@tool`, `object_size` e `object_color` atualizam automaticamente o `RectangleShape2D` e o `ColorRect` no editor e em runtime.
+  - Implementa `take_damage(amount, knockback)` compatível com `HitboxComponent`, exibindo *hit flash*, tremor na direção do golpe, *squash & stretch* e escurecimento progressivo da cor conforme perde vida (`damaged_color`).
+  - Ao chegar a `0` de vida, desativa a colisão imediatamente (`set_deferred`), emite `broken(object_position)`, gera 4 fragmentos animados via `Tween` que se espalham e desaparecem, e remove o nó com `queue_free()`.
+  - Instanciado na `PrototypeStage` sob `Destructibles`: `CrateGround` (entre o jogador e o boneco de treino), `BarricadeRight` (barricada sob a `PlatformMidRight`) e `CratePlatform` (caixa sobre a `PlatformMidRight`).
+- **Árvore de nós (`destructible_object.tscn`):**
+  ```text
+  DestructibleObject (StaticBody2D) — destructible_object.gd
+  ├── CollisionShape2D (RectangleShape2D 40×40)
+  ├── HealthComponent (Node) — health_component.gd (max_health = 30)
+  └── Visual (Node2D)
+      └── Body (ColorRect)
+  ```
+- **Sinais:**
+  - `broken(object_position: Vector2)`
+- **Principais `@export`:**
+  - *Dimensões e Visual:* `object_size` (`Vector2(40, 40)`), `object_color`, `damaged_color`
+  - *Feedback Visual:* `hit_flash_color`, `hit_flash_duration` (`0.12`), `shake_intensity` (`5.0`), `break_duration` (`0.25`)
+  - *Referências:* `health_component` (`HealthComponent`), `collision_shape` (`CollisionShape2D`), `visual_node` (`Node2D`), `visual_rect` (`ColorRect`)
 
 ---
 

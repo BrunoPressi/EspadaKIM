@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/destructible_object.gd" id="1_destructible"]
+[ext_resource type="Script" uid="uid://cyr87yv6guolh" path="res://scripts/components/health_component.gd" id="2_health"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_destructible"]
+resource_local_to_scene = true
+size = Vector2(40, 40)
+
+[node name="DestructibleObject" type="StaticBody2D" node_paths=PackedStringArray("health_component", "collision_shape", "visual_node", "visual_rect")]
+script = ExtResource("1_destructible")
+health_component = NodePath("HealthComponent")
+collision_shape = NodePath("CollisionShape2D")
+visual_node = NodePath("Visual")
+visual_rect = NodePath("Visual/Body")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_destructible")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 30
+metadata/_custom_type_script = "uid://cyr87yv6guolh"
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.62, 0.4, 0.2, 1)

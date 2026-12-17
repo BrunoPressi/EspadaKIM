@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b1rdt2y7amruj" path="res://scenes/player/player.tscn" id="1_3bstl"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/training_dummy.tscn" id="2_dummy"]
 [ext_resource type="PackedScene" path="res://scenes/world/solid_obstacle.tscn" id="3_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/world/destructible_object.tscn" id="4_destructible"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmlin"]
 size = Vector2(1600, 64)
@@ -65,6 +66,19 @@ obstacle_color = Color(0.25, 0.28, 0.34, 1)
 position = Vector2(490, 68)
 obstacle_size = Vector2(40, 200)
 obstacle_color = Color(0.25, 0.28, 0.34, 1)
+
+[node name="Destructibles" type="Node2D" parent="."]
+
+[node name="CrateGround" parent="Destructibles" instance=ExtResource("4_destructible")]
+position = Vector2(96, 148)
+
+[node name="BarricadeRight" parent="Destructibles" instance=ExtResource("4_destructible")]
+position = Vector2(360, 138)
+object_size = Vector2(32, 60)
+object_color = Color(0.55, 0.33, 0.16, 1)
+
+[node name="CratePlatform" parent="Destructibles" instance=ExtResource("4_destructible")]
+position = Vector2(340, 64)
 
 [node name="Player" parent="." unique_id=1060888070 instance=ExtResource("1_3bstl")]
 position = Vector2(0, 100)
